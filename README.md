@@ -139,14 +139,16 @@ streamlit run merge_app.py
 
 ## 📈 ML 모델 성능
 
-AACT 데이터 기반 임상시험 완료 여부 이진 분류 모델
+AACT(ClinicalTrials.gov) 데이터 기반 임상시험 완료 여부 이진 분류 (테스트셋: 55,753건)  
+Youden's J 기반 최적 임계값 적용 기준
 
-| 모델 | ROC-AUC | Precision | Recall |
-|------|---------|-----------|--------|
-| Logistic Regression | - | - | - |
-| XGBoost | - | - | - |
+| 모델 | ROC-AUC | Accuracy | F1 (weighted) | Precision (class 1) | Recall (class 1) |
+|------|---------|----------|----------------|----------------------|------------------|
+| Logistic Regression | **0.860** | 0.85 | 0.86 | 0.95 | 0.88 |
+| XGBoost | **0.885** | 0.83 | 0.85 | 0.95 | 0.85 |
 
-> 성능 수치는 `app_streamlit/results/` 폴더의 classification report를 참조하세요.
+> class 1 = 임상시험 완료(성공), class 0 = 중단/실패  
+> 상세 결과는 `app_streamlit/results/` 폴더의 classification report 및 ROC curve 참조
 
 ---
 
